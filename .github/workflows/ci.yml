@@ -20,6 +20,17 @@ jobs:
       - name: System libraries for OpenCASCADE rendering
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgl1 libglu1-mesa libxrender1 poppler-utils
       - run: uv sync --frozen
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - name: Web dependencies (some Python tests build the web app)
+        run: pnpm install --frozen-lockfile
+        working-directory: web
       - name: Fast tests
         run: uv run pytest -q -m "not slow and not external_tools and not live_api and not local_fixtures"
 

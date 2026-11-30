@@ -1,0 +1,8 @@
+# Tests outside the external-tool modules that still need LinuxCNC rs274 on PATH
+# (3+2 verification calls it). Found by the first GitHub Actions run, 2026-11-30.
+tests/test_r4_wild_step_gaps.py::test_part_modelled_far_above_z0_passes_oracle[fanuc]
+tests/test_r4_wild_step_gaps.py::test_part_modelled_far_above_z0_passes_oracle[haas]
+tests/test_r4_wild_step_gaps.py::test_part_modelled_high_with_side_hole_passes_oracle[fanuc]
+tests/test_r4_wild_step_gaps.py::test_part_modelled_high_with_side_hole_passes_oracle[haas]
+tests/test_r4_wild_step_gaps.py::test_lathe_never_passes_a_part_with_off_axis_holes
+tests/test_r4_wild_step_gaps.py::test_sharp_cornered_thin_wall_tube_is_not_bent_sheet_metal
