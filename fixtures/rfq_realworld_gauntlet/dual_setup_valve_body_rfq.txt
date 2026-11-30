@@ -1,0 +1,5 @@
+Subject: RFQ: dual_setup_valve_body (Qty 10) - 6061-T6 Aluminum
+
+Part: dual_setup_valve_body.step | Quantity: 10 pcs
+Material: 6061-T6 Aluminum (AL6061-T6) | Finish: Clear Anodize
+Notes: Inspect dual_setup_valve_body_drawing.png for tap, dowel tolerance, and Ra finish.

@@ -1,0 +1,15 @@
+Subject: URGENT RUSH RFQ: Valve Manifold Assembly (Qty 10) - 6061-T6 Aluminum
+
+Hi Team,
+
+Need a rush expedite quote on 10 complete assemblies from the attached multi-body STEP file (brutal_assembly.step). Customer is pushing for ASAP rush delivery by end of next week!
+
+Sorry for the messy notes, engineering hasn't cleaned up the BOM yet:
+- Quantity: 10 assemblies (4 parts per assembly)
+- Material: Subject lists 6061-T6 Aluminum for the assembly, HOWEVER the drive_shaft must be 304 Stainless Steel for shaft wear resistance (mounting_plate can be 6061 aluminum or sheet steel depending on fastest shop stock).
+- Finish: Standard clean shop finish (anodize or passivate or as-machined — advise fastest option for rush delivery).
+- Please inspect drawing_manifold.png directly for the manifold_block specs not written in this email.
+
+Thanks,
+Jordan Vance
+Senior Buyer

@@ -1,0 +1,30 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+node_modules/
+web/dist/
+out/
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+# Local agent settings (per machine)
+.claude/settings.local.json
+
+# McMaster-Carr CAD models may not be redistributed. Download them yourself
+# from mcmaster.com (5913K61, 6435K12) into fixtures/external_unseen/.
+fixtures/external_unseen/5913K61_*.STEP
+fixtures/external_unseen/6435K12_*.STEP

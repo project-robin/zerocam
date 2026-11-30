@@ -1,0 +1,21 @@
+Subject: RFQ: Simple Mounting Bracket (Qty 25) - 6061-T6 Aluminum
+
+Hello Estimating Team,
+
+Please provide a manufacturing quote for the attached bracket (simple_bracket.step and drawing_bracket.png).
+
+Requirements:
+- Part Name: simple_bracket
+- Quantity: 25 pcs
+- Material: 6061-T6 Aluminum
+- Surface Finish: Clear Anodize
+- General Tolerances: ISO 2768-m
+- Lead Time: Standard
+
+Attached files:
+- simple_bracket.step
+- drawing_bracket.png
+
+Best regards,
+Alex Mercer
+Mechanical Sourcing Engineer

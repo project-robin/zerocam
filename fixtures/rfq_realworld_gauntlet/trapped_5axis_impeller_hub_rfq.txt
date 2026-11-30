@@ -1,0 +1,4 @@
+Subject: RFQ: trapped_5axis_impeller_hub (Qty 10) - 7075-T6 Aluminum
+
+Part: trapped_5axis_impeller_hub.step | Quantity: 10 pcs
+Material: 7075-T6 Aluminum (AL7075-T6) | Finish: Clear Anodize | Tolerance: ISO 2768-m

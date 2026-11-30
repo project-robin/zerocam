@@ -1,0 +1,34 @@
+Subject: RFQ: 5-Part Multi-Material Prototype Package (Qty 10) - Per-Part BOM Below
+
+Hi Estimating Team,
+
+Please quote Qty 10 sets of the 5 individual STEP parts attached in this RFQ package. Note each part uses a different shop stock alloy and has its own drawing attached:
+
+1. rotated_l_bracket.step (drawing: rotated_l_bracket_drawing.png)
+   - Material: 6061-T6 Aluminum (AL6061-T6)
+   - Finish: Clear Anodize
+   - Tolerance: ISO 2768-m (part exported in vehicle-frame coordinates)
+
+2. dual_setup_valve_body.step (drawing: dual_setup_valve_body_drawing.png)
+   - Material: 6061-T6 Aluminum (AL6061-T6)
+   - Finish: Clear Anodize
+   - Notes: Two-sided machining (+Z and -Z); see drawing for tap, dowel bore, and Ra callouts.
+
+3. flanged_pump_shaft.step (drawing: flanged_pump_shaft_drawing.pdf)
+   - Material: 304 Stainless Steel (SS304)
+   - Finish: As-machined
+   - Tolerance: ISO 2768-m
+
+4. irregular_gusset_plate.step (drawing: irregular_gusset_plate_drawing.png)
+   - Material: 1018 Mild Steel (AISI 1018)
+   - Finish: As-machined
+   - Tolerance: ISO 2768-m (4.0mm sheet thickness)
+
+5. trapped_5axis_impeller_hub.step (drawing: trapped_5axis_impeller_hub_drawing.png)
+   - Material: 7075-T6 Aluminum (AL7075-T6)
+   - Finish: Clear Anodize
+   - Notes: Please review DFM feasibility for internal dovetail pocket and 45-deg side ports.
+
+Thanks,
+Priya Nair
+Lead Manufacturing Buyer

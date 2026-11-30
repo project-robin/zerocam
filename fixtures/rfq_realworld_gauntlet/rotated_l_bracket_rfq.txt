@@ -1,0 +1,4 @@
+Subject: RFQ: rotated_l_bracket (Qty 10) - 6061-T6 Aluminum
+
+Part: rotated_l_bracket.step | Quantity: 10 pcs
+Material: 6061-T6 Aluminum (AL6061-T6) | Finish: Clear Anodize | Tolerance: ISO 2768-m

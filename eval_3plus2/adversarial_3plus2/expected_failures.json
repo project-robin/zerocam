@@ -1,0 +1,34 @@
+{
+  "01_unsafe_index_no_retract.nc": {
+    "expected_code": "UNSAFE_ROTARY_INDEX",
+    "step": "angled_manifold_45deg.step"
+  },
+  "02_rotary_limit_exceeded.nc": {
+    "expected_code": "ROTARY_LIMIT_EXCEEDED",
+    "step": "angled_manifold_45deg.step"
+  },
+  "03_twp_not_cancelled.nc": {
+    "expected_code": "TWP_NOT_CANCELLED",
+    "step": "angled_manifold_45deg.step"
+  },
+  "04_holder_wall_crash.nc": {
+    "expected_code": "HOLDER_COLLISION",
+    "step": "angled_manifold_45deg.step"
+  },
+  "05_trunnion_vise_crash.nc": {
+    "expected_code": "FIXTURE_COLLISION",
+    "step": "angled_manifold_45deg.step"
+  },
+  "06_wrong_euler_sign_gouge.nc": {
+    "expected_code": "PART_GOUGE",
+    "step": "angled_manifold_45deg.step"
+  },
+  "07_rapid_through_tilted_stock.nc": {
+    "expected_code": "RAPID_COLLISION",
+    "step": "angled_manifold_45deg.step"
+  },
+  "08_empty_tilted_program.nc": {
+    "expected_code": "EMPTY_PROGRAM",
+    "step": "angled_manifold_45deg.step"
+  }
+}

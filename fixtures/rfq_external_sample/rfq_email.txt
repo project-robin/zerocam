@@ -1,0 +1,14 @@
+Subject: RFQ: External Reference Parts (Qty 10) - 6061-T6 Aluminum
+
+Hello Estimating Team,
+
+Please review the attached open-source reference CAD sample(s) for preliminary DFM and quoting evaluation.
+
+Requirements:
+- Quantity: 10 pcs
+- Material: 6061-T6 Aluminum (or 304 Stainless Steel for turned hardware)
+- Surface Finish: As-machined
+- General Tolerances: ISO 2768-m
+
+Best regards,
+External Sample Evaluator

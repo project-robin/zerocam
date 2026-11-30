@@ -1,0 +1,1 @@
+RFQ: Machine compound_bracket.step in AL6061-T6 using 3+2 indexed 5-axis in a single clamping. Qty 10. Tolerance +/-0.025mm.

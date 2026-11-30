@@ -1,0 +1,4 @@
+Subject: RFQ: irregular_gusset_plate (Qty 10) - 1018 Mild Steel
+
+Part: irregular_gusset_plate.step | Quantity: 10 pcs
+Material: 1018 Mild Steel | Finish: As-machined | Tolerance: ISO 2768-m

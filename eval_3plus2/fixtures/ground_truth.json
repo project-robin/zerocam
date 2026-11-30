@@ -1,0 +1,119 @@
+{
+  "sk08_shaft_support": {
+    "id": "sk08_shaft_support",
+    "step_file": "sk08_shaft_support.step",
+    "expected_machinable_3plus2": true,
+    "expected_orientations": [
+      "+Z",
+      "+X",
+      "+Y"
+    ],
+    "tolerance_mm": 0.025,
+    "rfq_text": "RFQ: Machine sk08_shaft_support.step in AL6061-T6 using 3+2 indexed 5-axis in a single vise clamping. Qty 10. General tolerance +/-0.025mm.\n",
+    "volume_mm3": 8490.068,
+    "bbox": {
+      "xmin": 0.0,
+      "xmax": 42.0,
+      "ymin": -14.0,
+      "ymax": 0.0,
+      "zmin": 0.0,
+      "zmax": 32.8,
+      "dx": 42.0,
+      "dy": 14.0,
+      "dz": 32.8
+    }
+  },
+  "angled_manifold_45deg": {
+    "id": "angled_manifold_45deg",
+    "step_file": "angled_manifold_45deg.step",
+    "expected_machinable_3plus2": true,
+    "expected_orientations": [
+      "+Z",
+      "B45_C0"
+    ],
+    "tolerance_mm": 0.025,
+    "rfq_text": "RFQ: Machine angled_manifold_45deg.step in AL6061-T6 using 3+2 indexed 5-axis in a single clamping. Qty 10. Tolerance +/-0.025mm.\n",
+    "volume_mm3": 142405.239,
+    "bbox": {
+      "xmin": -40.0,
+      "xmax": 40.0,
+      "ymin": -30.0,
+      "ymax": 30.0,
+      "zmin": -35.0,
+      "zmax": 0.0,
+      "dx": 80.0,
+      "dy": 60.0,
+      "dz": 35.0
+    }
+  },
+  "valve_block_5sided": {
+    "id": "valve_block_5sided",
+    "step_file": "valve_block_5sided.step",
+    "expected_machinable_3plus2": true,
+    "expected_orientations": [
+      "+Z",
+      "+X",
+      "-X",
+      "+Y",
+      "-Y"
+    ],
+    "tolerance_mm": 0.025,
+    "rfq_text": "RFQ: Machine valve_block_5sided.step in AL6061-T6 using 3+2 indexed 5-axis in a single clamping. Qty 10. Tolerance +/-0.025mm.\n",
+    "volume_mm3": 209013.987,
+    "bbox": {
+      "xmin": -35.0,
+      "xmax": 35.0,
+      "ymin": -35.0,
+      "ymax": 35.0,
+      "zmin": -45.0,
+      "zmax": 0.0,
+      "dx": 70.0,
+      "dy": 70.0,
+      "dz": 45.0
+    }
+  },
+  "compound_bracket": {
+    "id": "compound_bracket",
+    "step_file": "compound_bracket.step",
+    "expected_machinable_3plus2": true,
+    "expected_orientations": [
+      "+Z",
+      "B30_C0",
+      "B35_C45"
+    ],
+    "tolerance_mm": 0.025,
+    "rfq_text": "RFQ: Machine compound_bracket.step in AL6061-T6 using 3+2 indexed 5-axis in a single clamping. Qty 10. Tolerance +/-0.025mm.\n",
+    "volume_mm3": 213165.777,
+    "bbox": {
+      "xmin": -45.0,
+      "xmax": 45.0,
+      "ymin": -32.5,
+      "ymax": 32.5,
+      "zmin": -40.0,
+      "zmax": 0.0,
+      "dx": 90.0,
+      "dy": 65.0,
+      "dz": 40.0
+    }
+  },
+  "trapped_5axis_impeller_hub": {
+    "id": "trapped_5axis_impeller_hub",
+    "step_file": "trapped_5axis_impeller_hub.step",
+    "expected_machinable_3plus2": false,
+    "expected_orientations": [],
+    "tolerance_mm": 0.025,
+    "rfq_text": "RFQ: Evaluate trapped_5axis_impeller_hub.step in AL6061-T6 for 3+2 indexed 5-axis machining. Qty 10. Reject if internal undercut cannot be reached.\n",
+    "volume_mm3": 214171.115,
+    "bbox": {
+      "xmin": -40.0,
+      "xmax": 40.0,
+      "ymin": -40.0,
+      "ymax": 40.0,
+      "zmin": -44.0,
+      "zmax": 0.0,
+      "dx": 80.0,
+      "dy": 80.0,
+      "dz": 44.0
+    }
+  }
+}

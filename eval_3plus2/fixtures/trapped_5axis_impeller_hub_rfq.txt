@@ -1,0 +1,1 @@
+RFQ: Evaluate trapped_5axis_impeller_hub.step in AL6061-T6 for 3+2 indexed 5-axis machining. Qty 10. Reject if internal undercut cannot be reached.

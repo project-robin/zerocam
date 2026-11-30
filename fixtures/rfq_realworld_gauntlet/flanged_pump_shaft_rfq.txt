@@ -1,0 +1,4 @@
+Subject: RFQ: flanged_pump_shaft (Qty 10) - 304 Stainless Steel
+
+Part: flanged_pump_shaft.step | Quantity: 10 pcs
+Material: 304 Stainless Steel (SS304) | Finish: As-machined | Tolerance: ISO 2768-m

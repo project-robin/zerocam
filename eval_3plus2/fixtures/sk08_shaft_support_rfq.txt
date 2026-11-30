@@ -1,0 +1,1 @@
+RFQ: Machine sk08_shaft_support.step in AL6061-T6 using 3+2 indexed 5-axis in a single vise clamping. Qty 10. General tolerance +/-0.025mm.

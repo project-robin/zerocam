@@ -1,0 +1,21 @@
+Subject: RFQ: 3-Part Optical Bench Sub-Assembly (Qty 10) - AL6061-T6
+
+Hello Estimating Team,
+
+Please provide a binding quote and 3-axis CNC manufacturing package for the attached
+3-part assembly (`multipage_assembly.step`):
+
+- manifold_plate
+- precision_bearing_block
+- optical_mount_base
+
+Order Details:
+- Quantity: 10 sets (10 pcs each part)
+- Material: AL6061-T6 Aluminum
+- General Fallback Tolerance: ISO 2768-m where not otherwise noted
+
+See attached 3-page drawing pack (drawings_pack.pdf) for per-part threads, tolerances,
+and surface finishes.
+
+Best regards,
+Optical Systems Procurement
