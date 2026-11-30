@@ -1,6 +1,7 @@
 """Test markers for picking a fast subset (CI). No test is skipped here; markers only label tests.
 
 - slow:            takes 10 s or more (list in slow_tests.txt, from a timed full run)
+  (live_api_tests.txt and local_fixture_tests.txt list the other per-test labels)
 - external_tools:  needs CAMotics and/or LinuxCNC rs274 on PATH
 - live_api:        calls the Nace.AI Drex API (needs NACE_API_KEY)
 - local_fixtures:  needs CAD files that are not redistributed with the repo (McMaster-Carr models)
@@ -24,11 +25,10 @@ _EXTERNAL_TOOL_MODULES = {
     "test_r3_tall_parts.py",
 }
 _LIVE_API_MODULES = {"test_drex_live.py"}
-_LOCAL_FIXTURE_TESTS: set[str] = set()
 
 
-def _slow_ids() -> set[str]:
-    path = _HERE / "slow_tests.txt"
+def _ids(filename: str) -> set[str]:
+    path = _HERE / filename
     if not path.is_file():
         return set()
     return {
@@ -46,7 +46,9 @@ def pytest_configure(config: pytest.Config) -> None:
 
 
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
-    slow = _slow_ids()
+    slow = _ids("slow_tests.txt")
+    live_api = _ids("live_api_tests.txt")
+    local_fixtures = _ids("local_fixture_tests.txt")
     for item in items:
         nodeid = item.nodeid.replace("\\", "/")
         module = Path(str(item.fspath)).name
@@ -54,7 +56,7 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
             item.add_marker(pytest.mark.slow)
         if module in _EXTERNAL_TOOL_MODULES:
             item.add_marker(pytest.mark.external_tools)
-        if module in _LIVE_API_MODULES:
+        if module in _LIVE_API_MODULES or nodeid in live_api:
             item.add_marker(pytest.mark.live_api)
-        if nodeid in _LOCAL_FIXTURE_TESTS:
+        if nodeid in local_fixtures:
             item.add_marker(pytest.mark.local_fixtures)

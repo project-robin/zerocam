@@ -1,0 +1,2 @@
+# Tests that need files not shipped in the repo (McMaster-Carr models, out/v1_eval report data).
+tests/test_v1_report_integrity.py::test_report_generated_from_single_clean_run
