@@ -12,7 +12,17 @@ build/
 dist/
 node_modules/
 web/dist/
-out/
+out/*
+# Benchmark helpers and openly licensed STEP files that the 3+2 tests use
+!out/audit_3plus2_benchmark/
+out/audit_3plus2_benchmark/*
+!out/audit_3plus2_benchmark/*.py
+!out/audit_3plus2_benchmark/BENCHMARK_REPORT.md
+!out/audit_3plus2_benchmark/SOURCES.md
+!out/audit_3plus2_benchmark/internet_steps/
+!out/audit_3plus2_benchmark/internet_steps_wave2/
+# No license on the pythonocc-demos sample, so it is not redistributed
+out/audit_3plus2_benchmark/internet_steps/pythonocc_*
 .pytest_cache/
 .coverage
 htmlcov/
