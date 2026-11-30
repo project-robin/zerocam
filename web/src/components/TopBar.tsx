@@ -13,6 +13,8 @@ import {
   fmtNum,
   isCotsDecision,
 } from '../utils/manifestHelpers';
+import { sampleTitle } from '../utils/sampleJobs';
+import { AiToggle } from './AiToggle';
 
 interface TopBarProps {
   health: HealthResponse | null;
@@ -31,15 +33,11 @@ interface TopBarProps {
   compileError: string | null;
   onDismissError: () => void;
   manifest: CompileManifest | null;
+  useDrex: boolean;
+  drexAvailable: boolean;
+  onToggleDrex: (next: boolean) => void;
+  compileLabel: string;
 }
-
-const FIXTURE_OPTION_LABELS: Record<string, string> = {
-  rfq_simple_bracket: 'Simple Bracket (1 part)',
-  rfq_brutal_assembly: 'Brutal Assembly (4 parts)',
-  rfq_external_sample: 'External STEP Sample',
-  rfq_realworld_gauntlet: 'Real-World Gauntlet',
-  rfq_multipage_pdf: 'Multi-Page PDF Assembly',
-};
 
 const POST_OPTIONS: Array<{ id: PostProcessorId; label: string }> = [
   { id: 'fanuc', label: 'Fanuc' },
@@ -64,6 +62,10 @@ export const TopBar: React.FC<TopBarProps> = ({
   compileError,
   onDismissError,
   manifest,
+  useDrex,
+  drexAvailable,
+  onToggleDrex,
+  compileLabel,
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -123,6 +125,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             <span className="brand-title">Zero-CAM</span>
           </div>
 
+          {manifest && (
           <div className="topbar-controls">
             <label htmlFor="fixture-select" className="topbar-field-label">
               Job
@@ -144,7 +147,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               {fixtures.length === 0 && <option value="">No sample jobs loaded</option>}
               {fixtures.map((f) => (
                 <option key={f.id} value={f.id}>
-                  {FIXTURE_OPTION_LABELS[f.id] || f.name || f.id}
+                  {sampleTitle(f.id, f.name)}
                 </option>
               ))}
               {uploadedFiles.length > 0 && (
@@ -172,6 +175,14 @@ export const TopBar: React.FC<TopBarProps> = ({
                 ))}
               </div>
             </div>
+
+            <AiToggle
+              checked={useDrex}
+              available={drexAvailable}
+              disabled={isCompiling}
+              onChange={onToggleDrex}
+              tone="dark"
+            />
 
             <input
               ref={fileInputRef}
@@ -212,9 +223,10 @@ export const TopBar: React.FC<TopBarProps> = ({
               disabled={!canCompile}
               data-testid="compile-btn"
             >
-              {isCompiling ? 'Compiling...' : 'Compile RFQ'}
+              {isCompiling ? 'Compiling…' : 'Compile'}
             </button>
           </div>
+          )}
         </div>
 
         <div className="topbar-right">
@@ -233,7 +245,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 data-testid="verification-summary-badge"
                 title={`Controller: ${activePostLabel}, AI model: ${activeDrexModel}`}
               >
-                {passBodies} of {Math.max(1, machinableTotal)} ready
+                {passBodies} of {Math.max(1, machinableTotal)} verified
               </span>
               {cotsCount > 0 && (
                 <span className="topbar-metric" style={{ color: 'var(--cots)', fontWeight: 600 }}>
@@ -277,25 +289,21 @@ export const TopBar: React.FC<TopBarProps> = ({
         </div>
       </header>
 
-      {isCompiling && (
+      {manifest && isCompiling && (
         <div className="compile-progress-line" aria-hidden="true">
           <div className="compile-progress-bar" />
         </div>
       )}
 
-      {(isCompiling || compileError) && (
+      {manifest && (isCompiling || compileError) && (
         <div
           className={`compile-banner ${isCompiling ? 'is-running' : 'is-error'}`}
           data-testid="compile-banner"
         >
           <span>
             {isCompiling
-              ? `Compiling ${
-                  uploadedFiles.length > 0
-                    ? 'custom upload'
-                    : FIXTURE_OPTION_LABELS[selectedFixtureId] || selectedFixtureId
-                } for ${postProcessor.toUpperCase()}...`
-              : `Compile failed: ${compileError}. Check that the engine is running and try again.`}
+              ? `Compiling ${compileLabel} for ${postProcessor.toUpperCase()}…`
+              : `Compile failed: ${compileError}. Check the files and that the engine is running, then try again.`}
           </span>
 
           {isCompiling ? (

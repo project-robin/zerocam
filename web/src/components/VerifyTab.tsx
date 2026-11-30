@@ -403,16 +403,10 @@ export const VerifyTab: React.FC<VerifyTabProps> = ({
           </div>
 
           {indep3d.summary && (
-            <div
-              style={{
-                marginTop: 8,
-                fontSize: 'var(--fs-13)',
-                color: 'var(--ink-2)',
-                lineHeight: 1.45,
-              }}
-            >
-              {indep3d.summary}
-            </div>
+            <details className="raw-details">
+              <summary>Checker output</summary>
+              <pre>{indep3d.summary}</pre>
+            </details>
           )}
         </div>
       )}

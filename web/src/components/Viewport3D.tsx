@@ -8,7 +8,6 @@ import type {
   CamResult,
   CompileManifest,
   DeviationHeatmapData,
-  FixtureEntry,
   PartPolicyDecision,
   VerificationReport,
 } from '../types/manifest';
@@ -27,10 +26,6 @@ import {
 
 interface Viewport3DProps {
   manifest: CompileManifest | null;
-  fixtures: FixtureEntry[];
-  isCompiling: boolean;
-  compileElapsedSec: number;
-  onQuickCompileFixture: (fixtureId: string) => void;
   onDropFiles: (files: File[]) => void;
   selectedBodyIndex: number;
   selectedBody: BodyFeatures | null;
@@ -57,29 +52,6 @@ const COLOR_HM_EXCESS_DEEP = new THREE.Color('#1D4ED8');
 const COLOR_HM_INTOL = new THREE.Color('#16794B');
 const COLOR_HM_GOUGE = new THREE.Color('#DC2626');
 const COLOR_HM_GOUGE_DEEP = new THREE.Color('#991B1B');
-
-const FIXTURE_LABELS: Record<string, { title: string; subtitle: string }> = {
-  rfq_simple_bracket: {
-    title: 'Simple Bracket (1 part)',
-    subtitle: '6061-T6 aluminum bracket with milled pocket and holes',
-  },
-  rfq_brutal_assembly: {
-    title: 'Brutal Assembly (4 parts)',
-    subtitle: '3-axis mill, lathe shaft, laser plate, and DFM-blocked housing',
-  },
-  rfq_external_sample: {
-    title: 'External STEP Sample',
-    subtitle: 'Public multi-feature mechanical CAD benchmark',
-  },
-  rfq_realworld_gauntlet: {
-    title: 'Real-World Gauntlet (5 parts)',
-    subtitle: 'Multi-setup brackets, valve body, pump shaft, and 5-axis hub',
-  },
-  rfq_multipage_pdf: {
-    title: 'Multi-Page PDF Assembly',
-    subtitle: 'Multi-part STEP assembly with 2D engineering drawings',
-  },
-};
 
 function createPointCircleTexture(): THREE.CanvasTexture {
   const size = 32;
@@ -160,10 +132,6 @@ function buildBoxEdgesFromBBox(
 
 export const Viewport3D: React.FC<Viewport3DProps> = ({
   manifest,
-  fixtures,
-  isCompiling,
-  compileElapsedSec,
-  onQuickCompileFixture,
   onDropFiles,
   selectedBodyIndex,
   selectedBody,
@@ -178,7 +146,6 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
   onMoveIndexChange,
 }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
-  const dropInputRef = useRef<HTMLInputElement | null>(null);
 
   const [showPart, setShowPart] = useState(true);
   const [showStock, setShowStock] = useState(true);
@@ -394,7 +361,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     scene.add(axes);
 
     const launchGroup = new THREE.Group();
-    const datumWire = buildBoxEdgesFromBBox(-36, 36, -24, 24, -18, 6, 0x0e6ba8, 0.05, 0x8ea3b8, 0.35);
+    const datumWire = buildBoxEdgesFromBBox(-36, 36, -24, 24, -18, 6, 0x2443a6, 0.05, 0x8ea3b8, 0.35);
     launchGroup.add(datumWire);
     scene.add(launchGroup);
     launchDatumRef.current = launchGroup;
@@ -453,7 +420,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
 
     const tipRingGeo = new THREE.RingGeometry(2.5, 3.4, 28);
     const tipRingMat = new THREE.MeshBasicMaterial({
-      color: '#0E6BA8',
+      color: '#2443A6',
       side: THREE.DoubleSide,
     });
     const tipRing = new THREE.Mesh(tipRingGeo, tipRingMat);
@@ -722,7 +689,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
         stock.ymax,
         stock.zmin,
         stock.zmax,
-        0x0e6ba8,
+        0x2443a6,
         0.04,
         0x687586,
         0.45
@@ -826,7 +793,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
           const twpAxes = new THREE.AxesHelper(28);
           const twpRingGeo = new THREE.RingGeometry(24, 25.5, 48);
           const twpRingMat = new THREE.MeshBasicMaterial({
-            color: '#0E6BA8',
+            color: '#2443A6',
             side: THREE.DoubleSide,
             transparent: true,
             opacity: 0.65,
@@ -964,7 +931,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     const trailGeo = new THREE.BufferGeometry();
     trailGeo.setAttribute('position', new THREE.BufferAttribute(positions.slice(), 3));
     const trailMat = new THREE.LineBasicMaterial({
-      color: '#0E6BA8',
+      color: '#2443A6',
       transparent: true,
       opacity: 0.98,
     });
@@ -1378,124 +1345,10 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
           <text x={trihedronAxes.x[0] * 1.28} y={trihedronAxes.x[1] * 1.28 + 3} textAnchor="middle" fill="#D93829" fontSize="9" fontFamily="var(--font-mono)" fontWeight="600">X</text>
           <line x1="0" y1="0" x2={trihedronAxes.y[0]} y2={trihedronAxes.y[1]} stroke="#137A4B" strokeWidth="1.8" />
           <text x={trihedronAxes.y[0] * 1.28} y={trihedronAxes.y[1] * 1.28 + 3} textAnchor="middle" fill="#137A4B" fontSize="9" fontFamily="var(--font-mono)" fontWeight="600">Y</text>
-          <line x1="0" y1="0" x2={trihedronAxes.z[0]} y2={trihedronAxes.z[1]} stroke="#0E6BA8" strokeWidth="1.8" />
-          <text x={trihedronAxes.z[0] * 1.28} y={trihedronAxes.z[1] * 1.28 + 3} textAnchor="middle" fill="#0E6BA8" fontSize="9" fontFamily="var(--font-mono)" fontWeight="600">Z</text>
+          <line x1="0" y1="0" x2={trihedronAxes.z[0]} y2={trihedronAxes.z[1]} stroke="#2443A6" strokeWidth="1.8" />
+          <text x={trihedronAxes.z[0] * 1.28} y={trihedronAxes.z[1] * 1.28 + 3} textAnchor="middle" fill="#2443A6" fontSize="9" fontFamily="var(--font-mono)" fontWeight="600">Z</text>
         </svg>
 
-        {!manifest && (
-          <div className="hud-launch">
-            <div className="launch-sheet">
-              {isCompiling ? (
-                <div style={{ padding: '16px 0' }}>
-                  <div className="row-between" style={{ marginBottom: 10 }}>
-                    <h1 className="launch-title" style={{ margin: 0, fontSize: 'var(--fs-22)' }}>
-                      Compiling assembly...
-                    </h1>
-                    <span style={{ fontWeight: 700, color: 'var(--brand)', fontSize: 'var(--fs-16)' }}>
-                      {compileElapsedSec.toFixed(1)} s
-                    </span>
-                  </div>
-                  <p className="launch-subtitle" style={{ marginBottom: 14 }}>
-                    Analyzing 3D geometry, selecting processes, generating toolpaths, and verifying
-                    for collisions.
-                  </p>
-                  <div className="compile-progress-line">
-                    <div className="compile-progress-bar" />
-                  </div>
-                </div>
-              ) : (
-                <div className="launch-grid">
-                  <div>
-                    <h1 className="launch-title">
-                      Turn CAD assemblies into verified CNC programs and instant quotes
-                    </h1>
-                    <p className="launch-subtitle">
-                      Upload a STEP model with your RFQ email or 2D drawings. Zero-CAM routes every
-                      part, verifies toolpaths in 3D, and prices the job.
-                    </p>
-
-                    <div className="launch-steps">
-                      <div className="launch-step">
-                        <span className="launch-step-num">1</span>
-                        <span className="launch-step-text">Add STEP, drawings, or email</span>
-                      </div>
-                      <div className="launch-step">
-                        <span className="launch-step-num">2</span>
-                        <span className="launch-step-text">Route parts &amp; verify 3D cuts</span>
-                      </div>
-                      <div className="launch-step">
-                        <span className="launch-step-num">3</span>
-                        <span className="launch-step-text">Download G-code &amp; quote</span>
-                      </div>
-                    </div>
-
-                    <div className={`dropzone-box ${isDragOver ? 'is-drag-over' : ''}`}>
-                      <div style={{ minWidth: 0 }}>
-                        <div style={{ fontWeight: 600, color: 'var(--ink)' }}>
-                          Drop STEP files, RFQ email, or 2D drawings here
-                        </div>
-                        <div style={{ color: 'var(--ink-2)', fontSize: 'var(--fs-12)', marginTop: 3 }}>
-                          Supports .step, .stp, .txt, .png, and .pdf files
-                        </div>
-                      </div>
-                      <input
-                        ref={dropInputRef}
-                        type="file"
-                        multiple
-                        accept=".step,.stp,.txt,.md,.png,.jpg,.jpeg,.pdf"
-                        style={{ display: 'none' }}
-                        onChange={(e) => {
-                          const files = Array.from(e.target.files || []);
-                          if (files.length > 0) onDropFiles(files);
-                          e.target.value = '';
-                        }}
-                      />
-                      <button
-                        type="button"
-                        className="cad-btn cad-btn-primary"
-                        onClick={() => dropInputRef.current?.click()}
-                      >
-                        Choose files
-                      </button>
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="launch-section-label">Try a sample project</div>
-                    {fixtures.length > 0 ? (
-                      <div className="fixture-list">
-                        {fixtures.slice(0, 5).map((fx) => {
-                          const meta = FIXTURE_LABELS[fx.id];
-                          return (
-                            <button
-                              key={fx.id}
-                              type="button"
-                              className="fixture-row"
-                              onClick={() => onQuickCompileFixture(fx.id)}
-                              data-testid={`quick-compile-${fx.id}`}
-                            >
-                              <div className="fixture-row-info">
-                                <div className="fixture-row-title">{meta?.title || fx.name}</div>
-                                <div className="fixture-row-sub">
-                                  {meta?.subtitle || `${fx.files?.length ?? 0} files`}
-                                </div>
-                              </div>
-                              <span className="fixture-row-action">Open &amp; compile</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      <div className="empty-state">
-                        Sample projects will appear once the backend engine connects.
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
       </div>
 
       {manifest && (

@@ -177,16 +177,16 @@ export const AssemblyTree: React.FC<AssemblyTreeProps> = ({
                 {isCots ? (
                   <span
                     key={`${manifest?.job_id || 'job'}-pill-${idx}`}
-                    className="status-pill is-cots pill-reveal"
+                    className="status-pill is-cots"
                     style={{ animationDelay: `${idx * 45}ms` }}
                     data-testid={`cots-badge-${body.name}`}
                   >
-                    Buy COTS
+                    Buy, don&apos;t make
                   </span>
                 ) : isDfmRejected ? (
                   <span
                     key={`${manifest?.job_id || 'job'}-pill-${idx}`}
-                    className="status-pill is-bad pill-reveal"
+                    className="status-pill is-bad"
                     style={{ animationDelay: `${idx * 45}ms` }}
                   >
                     Redesign needed
@@ -194,26 +194,26 @@ export const AssemblyTree: React.FC<AssemblyTreeProps> = ({
                 ) : verState === 'pass' ? (
                   <span
                     key={`${manifest?.job_id || 'job'}-pill-${idx}`}
-                    className="status-pill is-ok pill-reveal"
+                    className="status-pill is-ok"
                     style={{ animationDelay: `${idx * 45}ms` }}
                   >
-                    Ready
+                    Verified
                   </span>
                 ) : verState === 'fail' ? (
                   <span
                     key={`${manifest?.job_id || 'job'}-pill-${idx}`}
-                    className="status-pill is-bad pill-reveal"
+                    className="status-pill is-bad"
                     style={{ animationDelay: `${idx * 45}ms` }}
                   >
-                    Check failed
+                    Not verified
                   </span>
                 ) : (
                   <span
                     key={`${manifest?.job_id || 'job'}-pill-${idx}`}
-                    className="status-pill is-muted pill-reveal"
+                    className="status-pill is-muted"
                     style={{ animationDelay: `${idx * 45}ms` }}
                   >
-                    Pending
+                    Not simulated
                   </span>
                 )}
 

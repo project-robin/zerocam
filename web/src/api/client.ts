@@ -48,12 +48,13 @@ export async function fetchFixtures(signal?: AbortSignal): Promise<FixturesRespo
 export async function compileFixture(
   fixtureId: string,
   postProcessor: PostProcessorId = 'fanuc',
+  useDrex = true,
   signal?: AbortSignal
 ): Promise<CompileManifest> {
   const res = await fetch(`${API_BASE}/compile`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ fixture: fixtureId, post_processor: postProcessor }),
+    body: JSON.stringify({ fixture: fixtureId, post_processor: postProcessor, use_drex: useDrex }),
     signal,
   });
   return handleResponse<CompileManifest>(res);
@@ -63,6 +64,7 @@ export async function compileUploadedFiles(
   files: File[],
   rfqName?: string,
   postProcessor: PostProcessorId = 'fanuc',
+  useDrex = true,
   signal?: AbortSignal
 ): Promise<CompileManifest> {
   const formData = new FormData();
@@ -73,6 +75,7 @@ export async function compileUploadedFiles(
     formData.append('rfq_name', rfqName);
   }
   formData.append('post_processor', postProcessor);
+  formData.append('use_drex', useDrex ? 'true' : 'false');
   const res = await fetch(`${API_BASE}/compile`, {
     method: 'POST',
     body: formData,

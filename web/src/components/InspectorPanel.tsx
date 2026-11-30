@@ -87,19 +87,32 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
     ? 'is-cots'
     : isRejected || verState === 'fail'
       ? 'is-bad'
-      : selectedDecision?.escalation_required
+      : selectedDecision?.escalation_required || verState === 'unknown'
         ? 'is-warn'
         : 'is-ok';
 
   const statusText = isCots
-    ? 'Buy off-the-shelf'
+    ? "Buy, don't make"
     : isRejected
       ? 'Redesign needed'
       : verState === 'fail'
-        ? 'Verification failed'
+        ? 'Not verified'
         : selectedDecision?.escalation_required
           ? 'Needs review'
-          : 'Ready to machine';
+          : verState === 'unknown'
+            ? 'Not simulated'
+            : 'Verified';
+
+  const certHash = selectedVerifications.find((v) => v.passed && v.certificate_hash)?.certificate_hash;
+  const stampDetail = isCots
+    ? 'Standard hardware'
+    : isRejected
+      ? 'Cannot be machined as drawn'
+      : verState === 'pass' && certHash
+        ? `Certificate ${certHash.slice(0, 8)}`
+        : verState === 'fail'
+          ? 'Simulation found problems'
+          : 'Check before release';
 
   const topSavings = selectedDecision?.redesign_recommendations?.[0]?.estimated_savings_usd_per_unit;
 
@@ -119,7 +132,14 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             <span className="verdict-part-name" title={selectedBody.name}>
               {selectedBody.name}
             </span>
-            <span className={`status-pill ${bannerTone}`}>{statusText}</span>
+            <span
+              key={`${selectedBody.name}-${statusText}`}
+              className={`verdict-stamp ${bannerTone}`}
+              data-testid="verdict-stamp"
+            >
+              <span className="verdict-stamp-word">{statusText}</span>
+              <span className="verdict-stamp-detail">{stampDetail}</span>
+            </span>
           </div>
 
           <p className="verdict-summary">{summarySentence}</p>

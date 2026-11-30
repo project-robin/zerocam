@@ -23,6 +23,8 @@ import { TopBar } from './components/TopBar';
 import { AssemblyTree } from './components/AssemblyTree';
 import { Viewport3D } from './components/Viewport3D';
 import { InspectorPanel, type InspectorTabId } from './components/InspectorPanel';
+import { LaunchScreen } from './components/LaunchScreen';
+import { sampleTitle } from './utils/sampleJobs';
 
 export const App: React.FC = () => {
   const [health, setHealth] = useState<HealthResponse | null>(null);
@@ -31,6 +33,7 @@ export const App: React.FC = () => {
   const [selectedFixtureId, setSelectedFixtureId] = useState<string>('');
   const [postProcessor, setPostProcessor] = useState<PostProcessorId>('fanuc');
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
+  const [useDrex, setUseDrex] = useState(true);
 
   const [isCompiling, setIsCompiling] = useState(false);
   const [compileElapsedSec, setCompileElapsedSec] = useState(0);
@@ -121,8 +124,8 @@ export const App: React.FC = () => {
     try {
       const result =
         filesToUse.length > 0
-          ? await compileUploadedFiles(filesToUse, undefined, postProcessor, controller.signal)
-          : await compileFixture(fixtureToUse, postProcessor, controller.signal);
+          ? await compileUploadedFiles(filesToUse, undefined, postProcessor, drexOn, controller.signal)
+          : await compileFixture(fixtureToUse, postProcessor, drexOn, controller.signal);
 
       setManifest(result);
       setSelectedBodyIndex(0);
@@ -138,6 +141,13 @@ export const App: React.FC = () => {
       }
     }
   };
+
+  const drexAvailable = Boolean(health?.nace_configured);
+  const drexOn = drexAvailable && useDrex;
+  const compileLabel =
+    uploadedFiles.length > 0
+      ? `${uploadedFiles.length} uploaded file${uploadedFiles.length > 1 ? 's' : ''}`
+      : sampleTitle(selectedFixtureId).toLowerCase();
 
   const bodies = manifest?.assembly?.bodies || [];
   const safeBodyIndex = bodies.length > 0 ? Math.min(selectedBodyIndex, bodies.length - 1) : 0;
@@ -213,9 +223,32 @@ export const App: React.FC = () => {
         compileError={compileError}
         onDismissError={() => setCompileError(null)}
         manifest={manifest}
+        useDrex={useDrex}
+        drexAvailable={drexAvailable}
+        onToggleDrex={setUseDrex}
+        compileLabel={compileLabel}
       />
 
       <main className={`workbench-main ${manifest ? '' : 'is-launch'}`}>
+        {!manifest && (
+          <LaunchScreen
+            fixtures={fixtures}
+            engineOnline={Boolean(health) && !healthError}
+            engineError={healthError}
+            postProcessor={postProcessor}
+            onSelectPostProcessor={setPostProcessor}
+            useDrex={useDrex}
+            drexAvailable={drexAvailable}
+            onToggleDrex={setUseDrex}
+            isCompiling={isCompiling}
+            compileElapsedSec={compileElapsedSec}
+            compileLabel={compileLabel}
+            compileError={compileError}
+            onDismissError={() => setCompileError(null)}
+            onCompileSample={(id) => runCompile(id)}
+            onCompileFiles={(files) => runCompile(undefined, files)}
+          />
+        )}
         {manifest && (
           <AssemblyTree
             manifest={manifest}
@@ -226,10 +259,6 @@ export const App: React.FC = () => {
 
         <Viewport3D
           manifest={manifest}
-          fixtures={fixtures}
-          isCompiling={isCompiling}
-          compileElapsedSec={compileElapsedSec}
-          onQuickCompileFixture={(id) => runCompile(id)}
           onDropFiles={(files) => runCompile(undefined, files)}
           selectedBodyIndex={safeBodyIndex}
           selectedBody={selectedBody}
