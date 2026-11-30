@@ -1,5 +1,7 @@
 # Zero-CAM
 
+[![CI](https://github.com/project-robin/zerocam/actions/workflows/ci.yml/badge.svg)](https://github.com/project-robin/zerocam/actions/workflows/ci.yml) [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+
 **RFQ in, verified G-code and a quote out.** Zero-CAM takes what a machine shop receives from a
 customer (a STEP model, 2D drawings and an email), decides how each part gets made, writes the CNC
 program, replays it in a separate simulator, and prices the job.
