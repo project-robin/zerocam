@@ -84,7 +84,7 @@ To read drawings with the model, put `NACE_API_KEY=...` in a `.env` file in the 
 Tests:
 
 ```bash
-uv run pytest -m "not slow and not external_tools and not live_api and not local_fixtures"   # fast set, ~3 min
+uv run pytest -m "not slow and not external_tools and not live_api and not local_fixtures"   # fast set, about 2 min
 uv run pytest                                     # everything, about 50 minutes
 ```
 
